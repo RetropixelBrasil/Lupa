@@ -248,3 +248,72 @@ img {
 .hidden {
     display: none;
 }
+
+
+/* ==========================================
+   Links dos resultados
+========================================== */
+
+/* Título */
+
+.result-title-link {
+    color: #0033CC !important;
+    text-decoration: none !important;
+}
+
+.result-title-link:hover {
+    color: #CC0000 !important;
+    text-decoration: underline !important;
+}
+
+/* Descrição */
+
+.result-description-link {
+    color: #666666 !important;
+    text-decoration: none !important;
+}
+
+.result-description-link:hover {
+    color: #666666 !important;
+    text-decoration: none !important;
+}
+
+/* URL */
+
+.result-url-link {
+    color: #008000 !important;
+    text-decoration: none !important;
+}
+
+.result-url-link:hover {
+    color: #008000 !important;
+    text-decoration: none !important;
+}
+
+/* ==========================================
+   Paginação
+========================================== */
+
+#pagination {
+    margin-top: 25px;
+    margin-bottom: 15px;
+    padding: 10px;
+    text-align: center;
+    background: #EAF3FF;
+    border: 1px solid #9CBCE5;
+    font-family: Verdana, Arial, sans-serif;
+    font-size: 12px;
+}
+
+#pagination a {
+    color: #0033CC;
+    text-decoration: underline;
+}
+
+#pagination a:hover {
+    color: #CC0000;
+}
+
+.pagination-content {
+    padding: 3px;
+}
