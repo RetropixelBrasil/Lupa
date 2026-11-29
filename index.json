@@ -130,5 +130,11 @@
     "description": "O portal de notícias da Microsoft",
     "url": "https://msn.com",
     "keywords": ["msn", "microsoft", "notícias", "noticias", "news", "portal"]
+  },
+  {
+    "title": "Aha-Soft",
+    "description": "Uma empresa de ícones variados e bem-feitos.",
+    "url": "https://www.aha-soft.com",
+    "keywords": ["aha-soft", "ahasoft", "ícones", "icons", "empresa"]
   }
 ]
