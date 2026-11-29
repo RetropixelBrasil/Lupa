@@ -1,7 +1,12 @@
+
 /* ==========================================
    Lupa™ - Lupa Index
    Retropixel™
 ========================================== */
+
+var RESULTS_PER_PAGE = 10;
+var currentQuery = "";
+var currentPage = 1;
 
 /* ===========================
    Inicialização
@@ -9,17 +14,23 @@
 
 window.onload = function () {
 
-    var query = getQueryParameter("q");
+    currentQuery = getQueryParameter("q");
+    currentPage = parseInt(getQueryParameter("page"), 10) || 1;
+
+    if (currentPage < 1) {
+        currentPage = 1;
+    }
 
     var input = document.getElementById("query");
     var form = document.getElementById("resultsSearchForm");
     var provider = document.getElementById("searchProvider");
 
     if (input) {
-        input.value = query;
+        input.value = currentQuery;
     }
 
     if (form) {
+
         form.onsubmit = function () {
 
             var text = input.value.replace(/^\s+|\s+$/g, "");
@@ -47,17 +58,15 @@ window.onload = function () {
             return false;
 
         };
+
     }
 
-    if (query === "") {
-
+    if (currentQuery === "") {
         showMessage("Digite um termo para pesquisar.");
-
         return;
-
     }
 
-    searchIndex(query);
+    searchIndex(currentQuery);
 
 };
 
@@ -76,7 +85,7 @@ function getQueryParameter(name) {
         if (decodeURIComponent(parts[0].replace(/\+/g, " ")) === name) {
 
             return decodeURIComponent(
-                (parts.slice(1).join("=")).replace(/\+/g, " ")
+                parts.slice(1).join("=").replace(/\+/g, " ")
             );
 
         }
@@ -127,33 +136,22 @@ function searchIndex(query) {
         }
 
         if (request.status !== 200) {
-
             showMessage("Não foi possível carregar o Índice Lupa.");
-
             return;
-
         }
 
         var index;
 
         try {
-
             index = JSON.parse(request.responseText);
-
         } catch (e) {
-
             showMessage("O arquivo index.json contém dados inválidos.");
-
             return;
-
         }
 
         if (!(index instanceof Array)) {
-
             showMessage("O Índice Lupa possui um formato inválido.");
-
             return;
-
         }
 
         findResults(query, index);
@@ -161,9 +159,7 @@ function searchIndex(query) {
     };
 
     request.onerror = function () {
-
         showMessage("Erro ao conectar com o Índice Lupa.");
-
     };
 
     request.send(null);
@@ -177,7 +173,6 @@ function searchIndex(query) {
 function findResults(query, index) {
 
     var terms = normalizeText(query).split(/\s+/);
-
     var matches = [];
 
     for (var i = 0; i < index.length; i++) {
@@ -217,7 +212,7 @@ function findResults(query, index) {
 
         }
 
-        if (score > 0) {
+        if (score > 0 && isValidURL(item.url)) {
 
             matches.push({
                 item: item,
@@ -229,12 +224,20 @@ function findResults(query, index) {
     }
 
     matches.sort(function (a, b) {
-
         return b.score - a.score;
-
     });
 
     displayResults(matches);
+
+}
+
+/* ===========================
+   Validar URL
+=========================== */
+
+function isValidURL(url) {
+
+    return /^https?:\/\//i.test(String(url || ""));
 
 }
 
@@ -247,11 +250,14 @@ function displayResults(matches) {
     var container = document.getElementById("results");
     var counter = document.getElementById("resultCount");
 
+    var totalResults = matches.length;
+    var totalPages = Math.ceil(totalResults / RESULTS_PER_PAGE);
+
     if (counter) {
 
         counter.innerHTML =
             "Índice Lupa: " +
-            matches.length +
+            totalResults +
             " resultados encontrados";
 
     }
@@ -260,63 +266,123 @@ function displayResults(matches) {
         return;
     }
 
-    if (matches.length === 0) {
+    if (totalResults === 0) {
 
         showMessage("Nenhum resultado encontrado. Tente outros termos.");
-
         return;
 
     }
 
+    if (currentPage > totalPages) {
+        currentPage = totalPages;
+    }
+
+    var start = (currentPage - 1) * RESULTS_PER_PAGE;
+    var end = Math.min(start + RESULTS_PER_PAGE, totalResults);
+
     var html = "";
 
-    for (var i = 0; i < matches.length; i++) {
+    for (var i = start; i < end; i++) {
 
         var item = matches[i].item;
 
         var title = escapeHTML(item.title || "Sem título");
         var description = escapeHTML(item.description || "");
-        var url = escapeHTML(item.url || "");
-
-        if (!/^https?:\/\//i.test(item.url || "")) {
-            continue;
-        }
+        var url = escapeHTML(item.url);
 
         html += '<div class="search-result">';
 
-        html += '<a class="result-link" href="' + url + '">';
+        /* Título: único elemento com hover */
 
-        html += '<span class="result-title">' +
-            title +
-            '</span>';
-
-        html += '<br>';
-
-        html += '<span class="result-description">' +
-            description +
-            '</span>';
+        html += '<a class="result-title-link" href="' + url + '">';
+        html += '<span class="result-title">' + title + '</span>';
+        html += '</a>';
 
         html += '<br>';
 
-        html += '<span class="result-url">' +
-            url +
-            '</span>';
+        /* Descrição: clicável, sem hover */
 
+        html += '<a class="result-description-link" href="' + url + '">';
+        html += '<span class="result-description">' + description + '</span>';
+        html += '</a>';
+
+        html += '<br>';
+
+        /* URL: clicável, sem hover */
+
+        html += '<a class="result-url-link" href="' + url + '">';
+        html += '<span class="result-url">' + url + '</span>';
         html += '</a>';
 
         html += '</div>';
 
     }
 
-    if (html === "") {
+    container.innerHTML = html;
 
-        showMessage("Nenhum resultado válido encontrado.");
+    displayPagination(totalPages);
 
+}
+
+/* ===========================
+   Paginação
+=========================== */
+
+function displayPagination(totalPages) {
+
+    var pagination = document.getElementById("pagination");
+
+    if (!pagination) {
         return;
+    }
+
+    if (totalPages <= 1) {
+        pagination.innerHTML = "";
+        return;
+    }
+
+    var html = '<div class="pagination-content">';
+
+    html += '<b>Página ' + currentPage + '</b>';
+
+    html += ' &nbsp; - &nbsp; ';
+
+    if (currentPage > 1) {
+
+        html += '<a href="' +
+            getPageURL(currentPage - 1) +
+            '">[página anterior]</a>';
 
     }
 
-    container.innerHTML = html;
+    if (currentPage > 1 && currentPage < totalPages) {
+        html += ' &nbsp; ';
+    }
+
+    if (currentPage < totalPages) {
+
+        html += '<a href="' +
+            getPageURL(currentPage + 1) +
+            '">[próxima página]</a>';
+
+    }
+
+    html += '</div>';
+
+    pagination.innerHTML = html;
+
+}
+
+/* ===========================
+   URL da paginação
+=========================== */
+
+function getPageURL(page) {
+
+    return "results.html?q=" +
+        encodeURIComponent(currentQuery) +
+        "&page=" +
+        page;
 
 }
 
@@ -328,6 +394,7 @@ function showMessage(message) {
 
     var container = document.getElementById("results");
     var counter = document.getElementById("resultCount");
+    var pagination = document.getElementById("pagination");
 
     if (counter) {
         counter.innerHTML = "Índice Lupa";
@@ -340,6 +407,10 @@ function showMessage(message) {
             escapeHTML(message) +
             '</p>';
 
+    }
+
+    if (pagination) {
+        pagination.innerHTML = "";
     }
 
 }
