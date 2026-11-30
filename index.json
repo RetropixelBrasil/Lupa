@@ -48,6 +48,12 @@
     "keywords": ["retropixel", "brasil", "rp-dos", "rpdos", "retrô", "os", "dos", "sistema operacional", "so", "ms-dos"]
   },
   {
+    "title": "RetroPDF™",
+    "description": "Um leitor/criador de PDF criado pela Retropixel™ simples, grátis e sem anúncios.",
+    "url": "https://retropixelbrasil.github.io/RetroPDF",
+    "keywords": ["retropixel", "brasil", "retropdf", "retrô", "pdf", "leitor", "criador", "escrever", "ler", "pwa", "windows 98", "windows", "98"]
+  },
+  {
     "title": "Google",
     "description": "Busque na Web",
     "url": "https://www.google.com",
