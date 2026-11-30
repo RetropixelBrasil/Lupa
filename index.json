@@ -2,55 +2,55 @@
   {
     "title": "Retropixel™",
     "description": "Bem-vindo(a) a Retropixel™! Nós somos uma empresa brasileira de tecnologia retrô.",
-    "url": "https://www.retropixel.com.br",
+    "url": "http://www.retropixel.com.br",
     "keywords": ["retropixel", "brasil", "empresa", "tecnologia", "retrô"]
   },
   {
     "title": "Lupa™",
     "description": "Lupa™: o portal Web retrô da Retropixel™! Busque, navegue e divirta-se.",
-    "url": "https://retropixelbrasil.github.io/Lupa",
+    "url": "https://lupa.retropixel.com.br",
     "keywords": ["retropixel", "brasil", "buscador", "web", "retrô", "retro", "portal", "pesquisa", "lupa"]
   },
   {
     "title": "Nostal™",
     "description": "Nostal™ é a rede social retrô da Retropixel™ inspirada no Orkut/MySpace/Instagram/Facebook nos anos 2000 - 2010.",
-    "url": "https://retropixelbrasil.github.io/Nostal",
+    "url": "https://nostal.retropixel.com.br",
     "keywords": ["retropixel", "brasil", "rede social", "nostal", "retrô"]
   },
   {
     "title": "Pulse™",
     "description": "Receba notícias quando quiser e via RSS com o Pulse™.",
-    "url": "https://retropixelbrasil.github.io/Pulse",
-    "keywords": ["retropixel", "brasil", "notícias", "pulse", "rss", "notificações", "retrô"]
+    "url": "https://pulse.retropixel.com.br",
+    "keywords": ["retropixel", "brasil", "notícias", "pulse", "rss", "notificações", "retrô", "pwa"]
   },
   {
     "title": "Retropixel Messenger™",
     "description": "Com o Retropixel Messenger™, você pode se comunicar com quem você quer e com a privacidade que você merece... mais um toque retrô!",
-    "url": "https://retropixelbrasil.github.io/Retropixel-Messenger",
+    "url": "https://messenger.retropixel.com.br",
     "keywords": ["retropixel", "brasil", "retropixel messenger", "rpm", "retrô", "msn messenger", "mensageiro", "windows live messenger", "wlm", "msn"]
   },
   {
     "title": "RetroNet™",
     "description": "Um navegador de Internet retrô e seguro feito com dedicação pela Retropixel™. Venha para o RetroNet™!",
-    "url": "https://retropixelbrasil.github.io/RetroNet",
+    "url": "https://retronet.retropixel.com.br",
     "keywords": ["retropixel", "brasil", "retronet", "navegador", "retrô", "web", "www", "world wide web", "internet", "browser", "navegador retrô"]
   },
   {
     "title": "Retropixel Work™",
     "description": "O pacote office da Retropixel™, com aplicativos que vão com certeza te ajudar no dia-a-dia do trabalho!",
-    "url": "https://retropixelbrasil.github.io/Retropixel-Work",
+    "url": "https://work.retropixel.com.br",
     "keywords": ["retropixel", "brasil", "office", "work", "retrô", "retropixel work", "rp work"]
   },
   {
     "title": "RP-DOS™",
     "description": "RP-DOS™ é o sistema operacional da Retropixel™, inspirado nos clássicos sistemas DOS.",
-    "url": "https://retropixelbrasil.github.io/RP-DOS",
+    "url": "https://rp-dos.retropixel.com",
     "keywords": ["retropixel", "brasil", "rp-dos", "rpdos", "retrô", "os", "dos", "sistema operacional", "so", "ms-dos"]
   },
   {
     "title": "RetroPDF™",
     "description": "Um leitor/criador de PDF criado pela Retropixel™ simples, grátis e sem anúncios.",
-    "url": "https://retropixelbrasil.github.io/RetroPDF",
+    "url": "https://retropdf.retropixel.com.br",
     "keywords": ["retropixel", "brasil", "retropdf", "retrô", "pdf", "leitor", "criador", "escrever", "ler", "pwa", "windows 98", "windows", "98"]
   },
   {
@@ -148,5 +148,11 @@
     "description": "A maior plataforma e repositório de código do mundo.",
     "url": "https://www.github.com",
     "keywords": ["github", "programação", "código", "repositório", "commit"]
+  },
+  {
+    "title": "Frutiger Aero Archive",
+    "description": "Um site de arquivamento de mídia Frutiger Aero com uma grande comunidade.",
+    "url": "https://frutigeraeroarchive.org",
+    "keywords": ["frutiger aero archive", "frutiger", "aero", "archive", "retrô", "fórum", "chat", "comunidade", "mídia", "org"]
   }
 ]
