@@ -154,5 +154,41 @@
     "description": "Um site de arquivamento de mídia Frutiger Aero com uma grande comunidade.",
     "url": "https://frutigeraeroarchive.org",
     "keywords": ["frutiger aero archive", "frutiger", "aero", "archive", "retrô", "fórum", "chat", "comunidade", "mídia", "org"]
+  },
+  {
+    "title": "HTML Online Viewer",
+    "description": "Visualizador de HTML online.",
+    "url": "https://html.onlineviewer.net",
+    "keywords": ["html online viewer", "html.onlineviewer.net", "html", "online", "viewer", "net"]
+  },
+  {
+    "title": "Gemini",
+    "description": "A inteligência artificial do Google.",
+    "url": "https://gemini.google.com",
+    "keywords": ["gemini", "google", "ia", "ai", "tecnologia", "robô"]
+  },
+  {
+    "title": "Casa da Tia Léa",
+    "description": "Creche escola do infantil ao 5º ano do ensino fundamental.",
+    "url": "https://casadatialea.com.br",
+    "keywords": ["casa da tia léa", "tia léa", "escola", "creche", "casa", "tia", "léa", "fundamental", "infantil"]
+  },
+  {
+    "title": "Colégio Santa Cecília",
+    "description": "Colégio do infantil ao 3º ano do ensino médio.",
+    "url": "https://santacecilia.com.br",
+    "keywords": ["santa cecília", "santa", "cecília", "escola", "colégio", "infantil", "fundamental", "ensino", "médio"]
+  },
+  {
+    "title": "Colégio Ari de Sá",
+    "description": "Colégio do infantil ao 3º ano do ensino médio.",
+    "url": "https://aridesa.com.br",
+    "keywords": ["ari de sá", "ari", "de", "sá", "ari de sá cavalcante", "cavalcante", "fundamental", "ensino", "médio", "infantil", "escola", "colégio"]
+  },
+  {
+    "title": "Organização Educacional Farias Brito",
+    "description": "Colégio do infantil ao 3º ano do ensino médio.",
+    "url": "https://fariasbrito.com.br",
+    "keywords": ["farias brito", "farias", "brito", "escola", "colégio", "infantil", "fundamental", "ensino", "médio"]
   }
 ]
